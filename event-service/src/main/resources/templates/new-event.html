@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Post New Event</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h1>Post New Event</h1>
+<form th:action="@{/admin/events}" th:object="${event}" method="post">
+    <label>Title: <input type="text" th:field="*{eventTitle}"/></label><br/>
+    <label>Date: <input type="date" th:field="*{eventDate}"/></label><br/>
+    <label>Location: <input type="text" th:field="*{location}"/></label><br/>
+    <label>Details:<br/><textarea th:field="*{details}" rows="5" cols="40"></textarea></label><br/>
+    <button type="submit">Submit</button>
+</form>
+<p><a th:href="@{/admin/events}">All Events</a></p>
+</body>
+</html>

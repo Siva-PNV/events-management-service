@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Events List</title>
+    <meta charset="UTF-8" />
+</head>
+<body>
+<h1>All Events</h1>
+<table border="1">
+    <tr><th>ID</th><th>Title</th><th>Date</th><th>Location</th><th>Details</th></tr>
+    <tr th:each="e : ${events}">
+        <td th:text="${e.eventId}"></td>
+        <td th:text="${e.eventTitle}"></td>
+        <td th:text="${e.eventDate}"></td>
+        <td th:text="${e.location}"></td>
+        <td th:text="${e.details}"></td>
+    </tr>
+</table>
+<p><a th:href="@{/admin/events/new}">Post New Event</a></p>
+</body>
+</html>
